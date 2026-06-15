@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+*.log
+.DS_Store
+.env*.local
+.agent-events.db
+.agent-events.db-journal
+.agent-events.db-wal
+.agent-events.db-shm
+*.tsbuildinfo

@@ -1,0 +1,38 @@
+{
+  "name": "claude-agent-manager",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Workforce dashboard + Planner exocortex for the Claude Code agent team",
+  "scripts": {
+    "dev": "next dev -p 4123",
+    "build": "next build",
+    "start": "next start -p 4123",
+    "type-check": "tsc --noEmit",
+    "ingest": "node bin/ingest.js",
+    "workforce": "node bin/workforce.js"
+  },
+  "bin": {
+    "workforce": "./bin/workforce.js",
+    "claude-workforce-ingest": "./bin/ingest.js"
+  },
+  "dependencies": {
+    "next": "14.2.35",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "better-sqlite3": "^11.3.0",
+    "date-fns": "^4.1.0",
+    "lucide-react": "^0.454.0",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^2.5.5"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.11",
+    "@types/node": "^20.16.5",
+    "@types/react": "^18.3.5",
+    "@types/react-dom": "^18.3.0",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.47",
+    "tailwindcss": "^3.4.13",
+    "typescript": "^5.5.4"
+  }
+}
