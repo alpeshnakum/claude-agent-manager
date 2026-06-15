@@ -9,3 +9,6 @@ out
 .agent-events.db-wal
 .agent-events.db-shm
 *.tsbuildinfo
+branch_structure.json
+temp_auto_push.bat
+temp_interactive_push.bat

@@ -24,9 +24,9 @@ const path = require("node:path");
 const MANAGER_ROOT = path.resolve(__dirname, "..");
 const INGEST = path.join(MANAGER_ROOT, "bin/ingest.js");
 const TEMPLATE_AGENTS_DIR = process.env.WORKFORCE_TEMPLATE_AGENTS_DIR
-  || "/Users/alpesh/Desktop/tution/.claude/agents";
+  || path.join(MANAGER_ROOT, "templates/agents");
 const TEMPLATE_PLANNER = process.env.WORKFORCE_TEMPLATE_PLANNER
-  || "/Users/alpesh/Desktop/tution/CLAUDE.md";
+  || path.join(MANAGER_ROOT, "templates/CLAUDE.md");
 
 const args = process.argv.slice(2);
 const project = args.find((a) => !a.startsWith("--"));

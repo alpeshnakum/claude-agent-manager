@@ -62,14 +62,14 @@ What this creates inside `/path/to/your/project/`:
 - `.claude/settings.json` — 6 hooks → THIS machine's `bin/ingest.js`
   (`SessionStart`, `UserPromptSubmit`, `PreToolUse`/`PostToolUse` for
   `Task`+`Write|Edit`, `SubagentStop`, `Stop`).
-- `.claude/agents/agent-*.md` (with `--with-agents`) — 11 template
-  worker files (David / Alex / Priya / Ravi / Emma / Sara / Maya /
-  Liam / Iris / Noah / Aman). **Edit each one to match your project's
-  actual stack** — the templates are tuned for Next.js 14 + MongoDB +
-  Razorpay; swap in your own.
+- `.claude/agents/agent-*.md` (with `--with-agents`) — the 11 worker
+  files from [`templates/agents/`](./templates/) (David / Alex / Priya /
+  Ravi / Emma / Sara / Maya / Liam / Iris / Noah / Aman). **Edit each one
+  to match your project's actual stack** — the templates are tuned for
+  Next.js 14 + MongoDB + Razorpay + Expo; swap in your own.
 - `CLAUDE.md` (with `--planner`) — Planner persona + workflow + the
-  exocortex section. Edit the "company / what we build" table to
-  describe your codebase.
+  exocortex section, copied from [`templates/CLAUDE.md`](./templates/CLAUDE.md).
+  Edit the "company / what we build" table to describe your codebase.
 - `.agent-events.db` — empty SQLite file the dashboard will populate
   as the team runs.
 
@@ -77,6 +77,32 @@ Skip `--with-agents` / `--planner` if you already have them.
 
 If `.claude/settings.json` already exists, the helper **merges** hooks in
 (it won't overwrite your existing settings).
+
+### The 11 starter agents
+
+Shipped in [`templates/agents/`](./templates/agents) — ready to copy and edit:
+
+| Slug | Persona | Hire for |
+|---|---|---|
+| `agent-backend-api` | David | API route handlers, DB-backed server logic, auth, validation |
+| `agent-frontend-web` | Alex | Pages and components, design system usage, forms, data fetching |
+| `agent-mobile-app` | Priya | Mobile screens, navigation, API integration, native features |
+| `agent-db-architect` | Ravi | Schema design, indexes, multi-tenant data modeling, migrations |
+| `agent-qa-tester` | Emma | Tests, type-check, lint, repro bugs, verify changes |
+| `agent-security-reviewer` | Sara | Auth/secrets/tenant isolation audits (read-only) |
+| `agent-ui-designer` | Maya | UI/UX, design system, wireframes, accessibility |
+| `agent-devops` | Liam | Deploy, env config, CI, ops scripts, observability |
+| `agent-tech-writer` | Iris | README, API docs, OpenAPI prose, release notes |
+| `agent-code-reviewer` | Noah | General code review (bugs, dead code, refactors) |
+| `agent-payments` | Aman | Payment provider integration, webhooks, subscription billing |
+
+You can also override the helper's template sources with env vars:
+
+```bash
+WORKFORCE_TEMPLATE_AGENTS_DIR=/your/agents \
+WORKFORCE_TEMPLATE_PLANNER=/your/CLAUDE.md \
+node bin/init-project.js /path/to/project --with-agents --planner
+```
 
 ## Start the dashboard
 
