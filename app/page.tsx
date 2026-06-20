@@ -25,7 +25,7 @@ export default async function Page({
           <h1 className="text-lg font-semibold mb-2 text-bad">Cannot open workforce DB</h1>
           <p className="text-sm text-ink-dim leading-relaxed">{error || "Unknown error"}</p>
           <p className="text-xs text-ink-dimmer mt-4">
-            Default project: <code className="text-ink">/Users/alpesh/Desktop/tution</code>.
+            Default project: <code className="text-ink">{process.env.WORKFORCE_PROJECT || "(unset)"}</code>.
             Override with <code className="text-ink">WORKFORCE_DB</code> or{" "}
             <code className="text-ink">WORKFORCE_PROJECT</code> env vars.
           </p>
